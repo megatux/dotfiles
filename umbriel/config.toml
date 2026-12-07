@@ -1,0 +1,350 @@
+# Config de Umbriel traducida desde niri. Versionada en ~/code/dotfiles/umbriel/config.toml
+# Partí de /usr/share/umbriel/config.toml. Validar con: umbriel config validate
+# Lo que niri tenía y Umbriel no, queda comentado con "SIN EQUIVALENTE".
+
+# ==============================================================================
+[general]
+# niri arrancaba Noctalia solo en la sesión "Niri + Noctalia"; la sesión de Umbriel no lo lanza sola.
+autostart = ["noctalia"]
+
+[environment]
+# niri ponía XDG_CURRENT_DESKTOP=niri; Umbriel reserva XDG_* y lo define él.
+
+# ==============================================================================
+# Monitores (outputs.kdl). Confirmar nombres con `umbriel outputs` dentro de la sesión.
+[output."Samsung Electric Company C24F390 H4ZM700717"]
+mode = "1920x1080@60"
+scale = 1.0
+position = [0, 0]
+
+[output.eDP-1]
+mode = "1920x1080@60.03"
+scale = 1.5
+position = [1920, 0]
+
+# ==============================================================================
+[input.keyboard]
+layout = "br,us,es"
+model = "abnt2"
+repeat_delay = 600
+repeat_rate = 25
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.focus]
+# focus-follows-mouse max-scroll-amount="50%"
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 50.0
+
+[input.cursor]
+hide_when_typing = true
+hide_timeout_ms = 2000
+
+# ==============================================================================
+[appearance]
+prefer_no_csd = true
+border_width = 2        # niri: focus-ring width 2 (border off)
+corner_radius = 12      # niri: geometry-corner-radius 12 en todas las ventanas
+
+[appearance.blur]
+radius = 3
+
+[appearance.shadow]
+enabled = true
+softness = 30
+offset_x = 0
+offset_y = 5
+
+# Colores que generaba Noctalia para niri (noctalia.kdl). Si Noctalia genera
+# los de Umbriel por su cuenta, borrar esta tabla.
+[colors.border]
+focused = "#f7e9a8ff"
+unfocused = "#15162eff"
+
+[colors]
+insert_hint = "#f7e9a880"
+
+# ==============================================================================
+[layout]
+mode = "scrolling"
+gap = 4
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+
+# niri tenía las hot corners apagadas.
+[hot_corners.top_left]
+enabled = false
+
+# ==============================================================================
+# Animaciones: los springs de niri pasan a "spring:<damping>,<stiffness>".
+[animation.workspaces]
+curve = "spring:0.80,523"
+
+[animation.windows_in]
+duration_ms = 150
+curve = "easeout"
+
+[animation.windows_out]
+duration_ms = 150
+curve = "easeout"
+
+[animation.windows_move]
+curve = "spring:0.75,323"
+
+[animation.windows_resize]
+curve = "spring:0.85,423"
+
+[animation.overview]
+curve = "spring:0.85,800"
+
+# ==============================================================================
+# Atajos (binds.kdl). Definir [keybinds] reemplaza todos los de fábrica.
+[keybinds]
+
+# --- Sistema y overview ---
+"Mod+D" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+# El plugin app-switcher puede depender de la IPC de niri: probar.
+"Mod+Shift+Tab" = { action = "spawn noctalia msg plugin megatux/app-switcher:service all next", repeat = false }
+"Mod+Ctrl+Tab" = { action = "spawn noctalia msg plugin megatux/app-switcher:service all prev", repeat = false }
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+
+# --- Aplicaciones ---
+"Mod+T" = { action = "spawn ghostty", repeat = false }
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+M" = "spawn gnome-system-monitor"
+"Super+X" = "spawn noctalia msg panel-toggle session"
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+Y" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+S" = "spawn pavucontrol"
+
+# --- Seguridad / sesión ---
+"Mod+Alt+L" = "spawn noctalia msg session lock"
+"Mod+Shift+E" = "session-quit"
+"Ctrl+Alt+Delete" = "spawn gnome-system-monitor"
+
+# --- Audio ---
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"Ctrl+XF86AudioRaiseVolume" = { action = "spawn noctalia msg media volume-up", allow_when_locked = true }
+"Ctrl+XF86AudioLowerVolume" = { action = "spawn noctalia msg media volume-down", allow_when_locked = true }
+
+# --- Brillo ---
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# --- Ventanas ---
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }          # niri: maximize-column
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+apostrophe" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# --- Foco ---
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+
+# --- Mover ventanas ---
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+L" = "column-move-right"
+
+# --- Columnas ---
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# --- Monitores ---
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# --- Workspaces (verticales, como en niri) ---
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+# --- Rueda del mouse ---
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+# --- Workspaces numerados ---
+# En Umbriel "1" es un NOMBRE (se crea al usarlo); en niri era la posición.
+# Para el comportamiento de niri usar "workspace-switch --index 1".
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "column-move-to-workspace 1"
+"Mod+Shift+2" = "column-move-to-workspace 2"
+"Mod+Shift+3" = "column-move-to-workspace 3"
+"Mod+Shift+4" = "column-move-to-workspace 4"
+"Mod+Shift+5" = "column-move-to-workspace 5"
+"Mod+Shift+6" = "column-move-to-workspace 6"
+"Mod+Shift+7" = "column-move-to-workspace 7"
+"Mod+Shift+8" = "column-move-to-workspace 8"
+"Mod+Shift+9" = "column-move-to-workspace 9"
+"Mod+Ctrl+1" = "column-move-to-workspace 1"
+"Mod+Ctrl+2" = "column-move-to-workspace 2"
+"Mod+Ctrl+3" = "column-move-to-workspace 3"
+"Mod+Ctrl+4" = "column-move-to-workspace 4"
+"Mod+Ctrl+5" = "column-move-to-workspace 5"
+"Mod+Ctrl+6" = "column-move-to-workspace 6"
+"Mod+Ctrl+7" = "column-move-to-workspace 7"
+"Mod+Ctrl+8" = "column-move-to-workspace 8"
+"Mod+Ctrl+9" = "column-move-to-workspace 9"
+
+# --- Columnas: consumir / expulsar ---
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+# SIN EQUIVALENTE: Mod+Period expel-window-from-column
+
+# --- Tamaños ---
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+"Mod+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+# SIN EQUIVALENTE: Mod+Ctrl+R reset-window-height, Mod+Ctrl+F expand-column-to-available-width,
+# Mod+Ctrl+C center-visible-columns
+
+# --- Capturas (Umbriel no tiene acción propia; las hace Noctalia) ---
+"Print" = "spawn noctalia msg screenshot-region"
+"Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen"
+"Alt+Print" = "spawn noctalia msg screenshot-window"
+"XF86Launch1" = "spawn noctalia msg screenshot-region"
+"Ctrl+XF86Launch1" = "spawn noctalia msg screenshot-fullscreen"
+"Alt+XF86Launch1" = "spawn noctalia msg screenshot-window"
+
+# --- Sistema ---
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+P" = "dpms-off"
+"Mod+Shift+Space" = { action = "keyboard-layout-next", repeat = false }
+
+# --- Alt+Tab (niri: recent-windows). Umbriel no tiene selector MRU: cicla ventanas. ---
+"Alt+Tab" = "window-focus-next"
+"Alt+Shift+Tab" = "window-focus-previous"
+
+# ==============================================================================
+# Reglas de ventanas
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.app_id = ["^gnome-control-center$", "^pavucontrol$", "^nm-connection-editor$"]
+default_floating = false
+default_scrolling_extent = 0.5
+
+[[window_rule]]
+match.app_id = ["^gnome-calculator$", "^org[.]gnome[.]Calculator$", "^galculator$", "^blueman-manager$", "^org[.]gnome[.]Nautilus$", "^xdg-desktop-portal$", "^zoom$"]
+default_floating = true
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 10, y = 10, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^zenity$"
+match.title = "^Browser Selector$"
+default_scrolling_extent = 0.4
+
+# ==============================================================================
+# Reglas de capas (las del template, para el blur de Noctalia)
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
