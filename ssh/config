@@ -1,0 +1,6 @@
+# Sets a 60-second timeout for a new connection attempt
+ConnectTimeout 60
+
+# Sends a keep-alive message every 60 seconds to prevent firewalls from dropping the connection
+ServerAliveInterval 60
+ServerAliveCountMax 5

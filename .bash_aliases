@@ -28,3 +28,6 @@ alias std="be standardrb"
 alias stdfix="be standardrb --fix"
 alias ll="ls -l"
 alias redis-start="redis-server 2>&1 > /dev/null &"
+
+# En Debian/PikaOS el binario de bat se llama batcat
+command -v batcat >/dev/null && alias bat=batcat

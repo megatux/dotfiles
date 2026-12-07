@@ -68,13 +68,25 @@
        :spacing 4
        :space-evenly false
     (button :onclick "brightnessctl set 5%- && eww update current-brightness=\"$(brightnessctl info | grep -oE '[0-9]+%' | head -n 1)\""
-            :class "brightness-button" 
+            :class "brightness-button"
             "🔅")
     (label :text current-brightness
            :class "brightness-label")
     (button :onclick "brightnessctl set +5% && eww update current-brightness=\"$(brightnessctl info | grep -oE '[0-9]+%' | head -n 1)\""
-            :class "brightness-button" 
+            :class "brightness-button"
             "🔆")))
+
+(defpoll battery-percentage :interval "120s"
+  "upower -i `upower -e` | grep percentage | awk '{print $2}' | tr -d '%'")
+
+(defwidget battery-widget []
+  (box :class "battery-widget"
+       :orientation "horizontal"
+       :spacing 4
+       :halign "end"
+    (label :text "🔋")
+    (label :text {battery-percentage + "%"})))
+
 
 
 ;; Main rice bar window
@@ -114,6 +126,7 @@
     (box :orientation "horizontal"
          :spacing 4
          :halign "end"
+      (battery-widget)
       (systray)
       (button :onclick "eww close rice-bar"
               :class "exit-button" "✕"))

@@ -1,0 +1,18 @@
+[settings]
+
+[settings.ruby]
+compile = false
+
+[plugins]
+# iyi no está en el registro de mise
+iyi = "https://github.com/sdogruyol/asdf-iyi"
+
+[tools]
+ruby = "latest"
+iyi = "latest"
+gh = "latest"
+git-lfs = "latest"
+node = "26"
+"npm:@shopify/cli" = "latest"
+watchexec = "latest"
+"npm:vercel" = "latest"

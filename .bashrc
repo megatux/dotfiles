@@ -28,7 +28,7 @@ shopt -s checkwinsize
 #shopt -s globstar
 
 # make less more friendly for non-text input files, see lesspipe(1)
-[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+#[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
 # set variable identifying the chroot you work in (used in the prompt below)
 if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
@@ -88,13 +88,9 @@ fi
 #export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
 
 # some more ls aliases
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
-
-# Add an "alert" alias for long running commands.  Use like so:
-#   sleep 10; alert
-alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+#alias ll='ls -l'
+#alias la='ls -A'
+#alias l='ls -CF'
 
 # Alias definitions.
 # You may want to put all your additions into a separate file like
@@ -115,57 +111,30 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
+eval "$(/home/megatux/.local/bin/mise activate bash)"
 
-#export PATH="$HOME/.rbenv/bin:$PATH"
-#eval "$(rbenv init -)"
-#export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"
+# ---------------------------------------------------------------------------
+# Personal (traído de openSUSE). Versionado en ~/code/dotfiles/.bashrc
+# ---------------------------------------------------------------------------
 
-#export PATH="$HOME/.anyenv/bin:$PATH"
-#eval "$(anyenv init -)"
-#export PATH="$PATH:$HOME/.anyenv/envs/erlenv/bin/"
-#export PATH="$PATH:$HOME/.anyenv/envs/exenv/bin/"
+export EDITOR=micro
+export BUNDLER_EDITOR=zed   # ~/.local/bin/zed (instalación nativa)
+export TERMINAL=/usr/bin/ghostty
 
-#export PATH="$HOME/.linuxbrew/bin:$PATH"
-#export MANPATH="$HOME/.linuxbrew/share/man:$MANPATH"
-#export INFOPATH="$HOME/.linuxbrew/share/info:$INFOPATH"
-
-if [ -d ~/bin ]; then
-    PATH=$PATH:$HOME/bin
-fi
-
-# --- Git prompt ---
-export PROMPT_DIRTRIM=3
-function color_my_prompt {
-    local __user_and_host="\[\033[01;32m\]\u@\h"
-    local __cur_location="\[\033[01;34m\]\w"
-    local __git_branch_color="\[\033[31m\]"
-    local __git_branch='`git branch 2> /dev/null | grep -e ^* | sed -E  s/^\\\\\*\ \(.+\)$/\(\\\\\1\)/`'
-    local __prompt_tail="\[\033[35m\]$"
-    local __last_color="\[\033[00m\]"
-    local __git_dirty='`git rev-parse 2>/dev/null && (git diff --no-ext-diff --quiet --exit-code 2> /dev/null || echo -e \*)`'
-
-    # export PS1="$__user_and_host $__cur_location $__git_branch_color$__git_branch$__prompt_tail$__last_color "
-    export PS1="$__cur_location $__git_branch_color$__git_branch$__git_dirty$__prompt_tail $__last_color"
-}
-color_my_prompt
-
-# --------------------------
-
-function current_git_branch {
-  git rev-parse --abbrev-ref HEAD
-}
-
-. $HOME/.asdf/asdf.sh
-. $HOME/.asdf/completions/asdf.bash
-
-export EDITOR=io.elementary.code
-export BUNDLER_EDITOR=code
-export TERMINAL=/usr/bin/terminus
-
-if [ -f ~/.config/exercism/exercism_completion.bash ]; then
-  source ~/.config/exercism/exercism_completion.bash
-fi
-
-# For asdf postgresql plugin with SSL support
+# Postgres con SSL (plugin de asdf/mise) y Ruby compartido
 export POSTGRES_EXTRA_CONFIGURE_OPTIONS=--with-openssl
 export RUBY_CONFIGURE_OPTS=--enable-shared
+
+[ -f ~/.config/exercism/exercism_completion.bash ] && . ~/.config/exercism/exercism_completion.bash
+
+# PATH: solo lo que existe
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+[ -d "$HOME/.opencode/bin" ] && export PATH="$HOME/.opencode/bin:$PATH"
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Secretos (API keys): fuera del repo, chmod 600
+[ -f ~/.secrets.env ] && . ~/.secrets.env
+
+eval "$("$HOME/.local/bin/mise" activate bash)"
+
+[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path bash)"

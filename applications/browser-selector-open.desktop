@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Browser Selector (auto)
+GenericName=Web Browser Selector
+Comment=Elige el selector de navegador según el shell activo (Noctalia, DMS o zenity)
+Exec=open-url.sh %u
+Icon=web-browser
+Terminal=false
+NoDisplay=true
+Categories=Network;WebBrowser;
+MimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;application/xhtml+xml;

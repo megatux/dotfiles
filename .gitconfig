@@ -1,3 +1,9 @@
+# Versionado en ~/code/dotfiles/.gitconfig
+[init]
+	defaultBranch = main
+[core]
+	editor = micro
+    attributesfile = ~/.gitattributes
 [color]
 	ui = true
 [user]
@@ -12,8 +18,6 @@
 	stashedlist = diff --name-only --cached
 	branchname = rev-parse --abbrev-ref HEAD
 	bname = rev-parse --abbrev-ref HEAD
-[core]
-	editor = micro
 [guitool "Rebase onto..."]
     cmd = git rebase $REVISION
     revprompt = yes
@@ -32,11 +36,26 @@
 	required = true
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
-[init]
-	defaultBranch = main
 [credential]
 	helper = cache --timeout 7200
-	helper = oauth
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !gh auth git-credential
+[credential "https://dev.azure.com"]
+	useHttpPath = true
 [diff]
 	srcPrefix = "SRC: "
 	dstPrefix = "DST: "
+	tool = smerge
+[cola]
+	theme = flat-dark-blue
+	icontheme = dark
+	hidpi = 0
+	fontdiff = Monospace,14,-1,5,50,0,0,0,0,0
+[merge]
+	conflictStyle = zdiff3
+[gui]
+	editor = zed
