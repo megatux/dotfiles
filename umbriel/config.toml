@@ -286,9 +286,10 @@ curve = "spring:0.85,800"
 "Mod+Shift+P" = "dpms-off"
 "Mod+Shift+Space" = { action = "keyboard-layout-next", repeat = false }
 
-# --- Alt+Tab (niri: recent-windows). Umbriel no tiene selector MRU: cicla ventanas. ---
-"Alt+Tab" = "window-focus-next"
-"Alt+Shift+Tab" = "window-focus-previous"
+# --- Alt+Tab: selector de ventanas de Noctalia; elige al soltar Alt.
+# El orden por uso reciente sale de shell.window_switcher.mru en Noctalia.
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
 
 # ==============================================================================
 # Reglas de ventanas
